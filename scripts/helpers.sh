@@ -148,3 +148,8 @@ resurrect_history_file() {
 	local shell_name="$2"
 	echo "$(resurrect_dir)/${shell_name}_history-${pane_id}"
 }
+
+current_tmux_server_pid() {
+	echo "$TMUX" |
+		cut -f2 -d","
+}

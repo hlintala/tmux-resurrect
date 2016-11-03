@@ -275,6 +275,29 @@ remove_old_backups() {
 		find "${files[@]}" -type f -mtime +30 -exec rm -v "{}" \;
 }
 
+resurrect_lock_dir() {
+	local path="$(get_tmux_option "$resurrect_lock_dir_option" "$resurrect_lock_dir_default")"
+	echo "${path/#\~/$HOME}" # expands tilde if used with @resurrect-lock-dir
+}
+
+resurrect_lock_path() {
+	echo "$(resurrect_lock_dir)/lock.$(current_tmux_server_pid)"
+}
+
+lock() {
+	local lockdir=$(resurrect_lock_dir)
+	if [ -z $lockdir ]
+	then
+		return 0
+	fi
+	mkdir -p $lockdir
+	lockfile=$(resurrect_lock_path)
+
+	eval "exec {LOCK_FD}> $lockfile"
+	[ ! -x "$(which flock)" ] && return 0
+	flock -n $LOCK_FD
+}
+
 save_all() {
 	local resurrect_file_path="$(resurrect_file_path)"
 	local last_resurrect_file="$(last_resurrect_file)"
@@ -306,6 +329,7 @@ show_output() {
 
 main() {
 	if supported_tmux_version_ok; then
+		lock || exit 0
 		if show_output; then
 			start_spinner "Saving..." "Tmux environment saved!"
 		fi

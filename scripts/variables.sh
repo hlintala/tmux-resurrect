@@ -42,3 +42,7 @@ shell_history_option="@resurrect-save-shell-history"
 
 # set to 'on' to ensure panes are never ever overwritten
 overwrite_option="@resurrect-never-overwrite"
+
+# locking options
+resurrect_lock_dir_option="@resurrect-lock-dir"
+resurrect_lock_dir_default=""
