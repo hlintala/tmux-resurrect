@@ -19,9 +19,9 @@ grouped_sessions_format() {
 	format+="${delimiter}"
 	format+="#{session_group}"
 	format+="${delimiter}"
-	format+="#{session_id}"
-	format+="${delimiter}"
 	format+="#{session_name}"
+	format+="${delimiter}"
+	format+="#{session_id}"
 	echo "$format"
 }
 
@@ -163,7 +163,7 @@ dump_grouped_sessions() {
 		grep "^1" |
 		cut -c 3- |
 		sort |
-		while IFS=$d read session_group session_id session_name; do
+		while IFS=$d read session_group session_name session_id; do
 			if [ "$session_group" != "$current_session_group" ]; then
 				# this session is the original/first session in the group
 				original_session="$session_name"
